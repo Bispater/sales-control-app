@@ -6,6 +6,7 @@ import '../state/dataset_state.dart';
 import '../state/identidad_state.dart';
 import '../state/metas_state.dart';
 import '../widgets/avatar.dart';
+import 'chat_ia_screen.dart';
 import 'clientes_screen.dart';
 import 'form_venta.dart';
 import 'metricas_screen.dart';
@@ -57,6 +58,13 @@ class _HomeShellState extends State<HomeShell> {
           ],
         ),
         actions: [
+          IconButton(
+            tooltip: 'Preguntar a la IA',
+            icon: const Icon(Icons.auto_awesome, color: Color(0xFF334155), size: 21),
+            onPressed: () => Navigator.of(context).push(
+              MaterialPageRoute(builder: (_) => const ChatIaScreen()),
+            ),
+          ),
           if (ds.aniosDisponibles.isNotEmpty) _selectorAnio(context, ds),
           _selectorIdentidad(context, ds, id),
           const SizedBox(width: 8),

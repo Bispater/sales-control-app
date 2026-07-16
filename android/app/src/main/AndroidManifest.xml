@@ -3,6 +3,8 @@
     <uses-permission android:name="android.permission.ACCESS_FINE_LOCATION"/>
     <uses-permission android:name="android.permission.ACCESS_COARSE_LOCATION"/>
     <uses-permission android:name="android.permission.INTERNET"/>
+    <!-- Dictado por voz en el chat con IA -->
+    <uses-permission android:name="android.permission.RECORD_AUDIO"/>
     <application
         android:label="control_ventas_app"
         android:name="${applicationName}"
@@ -53,6 +55,10 @@
         <intent>
             <action android:name="android.intent.action.VIEW"/>
             <data android:scheme="geo"/>
+        </intent>
+        <!-- Reconocimiento de voz nativo para dictar en el chat con IA. -->
+        <intent>
+            <action android:name="android.speech.RecognitionService"/>
         </intent>
     </queries>
 </manifest>
