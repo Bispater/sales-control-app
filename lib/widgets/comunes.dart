@@ -96,15 +96,28 @@ class KpiCard extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Tarjeta(
+      padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 12),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         mainAxisSize: MainAxisSize.min,
         children: [
-          Text(
-            etiqueta,
-            style: const TextStyle(fontSize: 12, color: Color(0xFF64748B)),
+          // Altura reservada para el label (hasta 2 líneas) para que el valor
+          // quede alineado entre tarjetas aunque el texto sea largo.
+          SizedBox(
+            height: 32,
+            child: Text(
+              etiqueta,
+              maxLines: 2,
+              overflow: TextOverflow.ellipsis,
+              style: const TextStyle(
+                fontSize: 12,
+                height: 1.15,
+                color: Color(0xFF64748B),
+                fontWeight: FontWeight.w500,
+              ),
+            ),
           ),
-          const SizedBox(height: 6),
+          const SizedBox(height: 4),
           FittedBox(
             fit: BoxFit.scaleDown,
             alignment: Alignment.centerLeft,
@@ -112,7 +125,7 @@ class KpiCard extends StatelessWidget {
               valor,
               maxLines: 1,
               style: TextStyle(
-                fontSize: 20,
+                fontSize: 22,
                 fontWeight: FontWeight.bold,
                 color: colorValor ?? const Color(0xFF0F172A),
               ),
